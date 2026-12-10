@@ -3,6 +3,7 @@ node_modules
 .DS_Store
 dist
 build
+app.zip
 dist-ssr
 *.local
 /coverage

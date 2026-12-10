@@ -127,11 +127,9 @@ jobs:
             fi
 
       - name: Package app zip
-        working-directory: dist
-        run: |
-          cp ../manifest.json .
-          rm **/*.js.map || echo "No source maps to remove"
-          zip -rq ../app.zip *
+        # Shares bin/package.js with `pnpm package` so both packages contain
+        # the same files and the dist/manifest version check runs here too.
+        run: node ./bin/package.js app.zip
 
       - name: Upload package
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

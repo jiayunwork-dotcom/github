@@ -6,7 +6,7 @@
     "start": "vite",
     "build": "rm -rf ./dist/ && tsc && vite build",
     "build:package": "pnpm build && pnpm package",
-    "package": "rm -rf ./build/ && node ./bin/package.js",
+    "package": "node ./bin/package.js",
     "serve": "vite preview",
     "lint": "eslint --max-warnings 0 --ext ts,tsx ./src",
     "test": "cross-env NODE_OPTIONS=--max-old-space-size=1024 jest --maxWorkers=75%",
